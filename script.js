@@ -5,8 +5,8 @@ const KG_DATA = [
     durationType: 'long',
     nights: '38 Nights',
     name: 'Bronze Package',
-    subtitle: 'Shifting Long Tour · Bronze Menu',
-    badge: '38 Nights · Value',
+    subtitle: '38-Night Hajj Tour (Hotel Changes Included)· Bronze Menu',
+    badge: '38 Nights · Budget Option',
     badgeClass: '',
     featured: false,
     img: '../assets/mina-tents.jpg',
@@ -17,9 +17,9 @@ const KG_DATA = [
     qurbani: 20500,
     rooms: [
       { label: '5–6 Room', price: 632000 },
-      { label: 'Quad Room', price: 638500 },
-      { label: 'Triple Room', price: 646500 },
-      { label: 'Twin Room', price: 673500 }
+      { label: '4 Sharing', price: 638500 },
+      { label: '3 Sharing', price: 646500 },
+      { label: '2 Sharing', price: 673500 }
     ],
     upgrades: [],
     airlines: [
@@ -39,8 +39,8 @@ const KG_DATA = [
     durationType: 'long',
     nights: '38 Nights',
     name: 'Silver Package',
-    subtitle: 'Shifting Long Tour · Silver Menu',
-    badge: 'Summer Premium ★5',
+    subtitle:'38-Night Hajj Tour (Hotel Changes Included)· Silver Menu',
+    badge: 'Summer Premium Package',
     badgeClass: 'em',
     featured: true,
     img: '../assets/makkah-hotel.jpg',
@@ -50,12 +50,12 @@ const KG_DATA = [
     campUp: 107500,
     qurbani: 20500,
     rooms: [
-      { label: 'Quad Room', price: 678000 },
-      { label: 'Triple Room', price: 696500 },
-      { label: 'Twin Room', price: 734000 }
+      { label: '4 Sharing', price: 678000 },
+      { label: '3 Sharing', price: 696500 },
+      { label: '2 Sharing', price: 734000 }
     ],
     upgrades: [
-      { label: 'Standard (Included)', extra: 0 },
+      { label: 'Standard Room(Included)', extra: 0 },
       { label: 'Quad Upgrade (+₹20,000/-)', extra: 20000 },
       { label: 'Triple Upgrade (+₹40,000/-)', extra: 40000 },
       { label: 'Twin Upgrade (+₹95,000/-)', extra: 95000 }
@@ -79,8 +79,8 @@ const KG_DATA = [
     durationType: 'short',
     nights: '20 Nights',
     name: 'Gold Package',
-    subtitle: 'Shifting Short Tour · Gold Full Board',
-    badge: 'NRI Select ★5',
+    subtitle: '20-Night Hajj Tour (Hotel Changes Included)· Gold Full Board',
+    badge: 'Special 20-Night Package',
     badgeClass: 'blue',
     featured: false,
     img: '../assets/madina-nabawi.jpg',
@@ -95,10 +95,10 @@ const KG_DATA = [
       { label: 'Twin Room', price: 792500 }
     ],
     upgrades: [
-      { label: 'Standard (Included)', extra: 0 },
-      { label: 'Quad Upgrade (+₹20,000/-)', extra: 20000 },
-      { label: 'Triple Upgrade (+₹40,000/-)', extra: 40000 },
-      { label: 'Twin Upgrade (+₹95,000/-)', extra: 95000 }
+      { label: 'Standard Room(Included)', extra: 0 },
+      { label: '4 Sharing (+₹20,000/-)', extra: 20000 },
+      { label: '3 Sharing (+₹40,000/-)', extra: 40000 },
+      { label: '2 Sharing (+₹95,000/-)', extra: 95000 }
     ],
     airlines: [
       { label: 'Bom–Jed–Bom | Akasa or Similar (Included)', extra: 0 },
@@ -145,12 +145,12 @@ function renderPackages(filter = 'all') {
             <span class="live-l">${firstRoom.label} / person</span>
           </div>
           <ul class="pkg-stays-mini">
-            <li><strong>Primary Stay:</strong> ${p.stays[1].text.split('·')[1] || p.stays[0].text}</li>
+            <li><strong>Main Hotel Stay:</strong> ${p.stays[1].text.split('·')[1] || p.stays[0].text}</li>
             <li><strong>Camp:</strong> ${p.campBase} · <strong>Qurbani:</strong> ${formatINR(p.qurbani)}</li>
           </ul>
           <div class="pkg-actions">
-            <button type="button" class="btn-soft open-dossier" data-id="${p.id}">Full Itinerary</button>
-            <a href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="btn-wa-card card-wa-link">Book WhatsApp</a>
+            <button type="button" class="btn-soft open-dossier" data-id="${p.id}">Full Travel Plan</button>
+            <a href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="btn-wa-card card-wa-link">Book On WhatsApp</a>
           </div>
         </div>
       </article>
@@ -220,7 +220,7 @@ function populateOptionsForPkg() {
   }
   estCamp.innerHTML = `
     <option value="0">${p.campBase} (Included)</option>
-    <option value="${p.campUp}">Zone-II, Category-1 (+${formatINR(p.campUp)})</option>
+    <option value="${p.campUp}">Zone-II, Category-1 Mina Camp(+${formatINR(p.campUp)})</option>
   `;
   estAirline.innerHTML = p.airlines.map((a, i) => `<option value="${i}">${a.label}</option>`).join('');
   updateEstimate();
@@ -241,11 +241,11 @@ function updateEstimate() {
   document.getElementById('estTitle').textContent = p.name;
   document.getElementById('estDates').textContent = `${p.dep} → ${p.arr}`;
   document.getElementById('estBreakdown').innerHTML = `
-    <div><span>Base (${r.label})</span><strong>${formatINR(r.price)}</strong></div>
+    <div><span>Package Price (${r.label})</span><strong>${formatINR(r.price)}</strong></div>
     <div><span>Makkah 01 Upgrade</span><strong>${u.extra ? '+' + formatINR(u.extra) : 'Included'}</strong></div>
     <div><span>Hajj Camp</span><strong>${campExtra ? '+' + formatINR(campExtra) : 'Cat-3 Included'}</strong></div>
-    <div><span>Airline Sector</span><strong>${air.extra ? '+' + formatINR(air.extra) : 'Included'}</strong></div>
-    <div><span>Qurbani</span><strong>${qurb ? '+' + formatINR(qurb) : 'Excluded'}</strong></div>
+    <div><span>Flight Route</span><strong>${air.extra ? '+' + formatINR(air.extra) : 'Included'}</strong></div>
+    <div><span>Qurbani</span><strong>${qurb ? '+' + formatINR(qurb) : 'Not Included'}</strong></div>
   `;
   document.getElementById('estPer').textContent = formatINR(per);
   document.getElementById('estTotal').textContent = formatINR(total);
@@ -274,7 +274,7 @@ document.addEventListener('click', (e) => {
     <p style="margin:0 0 14px;color:#475569;">${p.subtitle} · ${p.dep} → ${p.arr}</p>
     ${p.stays.map((s) => `<div class="d-block"><h4>${s.title}</h4><p>${s.text}</p></div>`).join('')}
     <div class="d-block">
-      <h4>Camp, Qurbani &amp; Airlines</h4>
+      <h4>Mina Camp, Qurbani &amp; Flights</h4>
       <p style="margin-bottom:6px;">Camp: ${p.campBase} (Upgrade: Zone-II Cat-1 at ${formatINR(p.campUp)})</p>
       <p style="margin-bottom:6px;">Qurbani Charge: ${formatINR(p.qurbani)}</p>
       ${p.upgrades.length ? `<p style="margin-bottom:6px;">Makkah 01 Upgrades: Quad +₹20,000/- · Triple +₹40,000/- · Twin +₹95,000/-</p>` : ''}
@@ -309,7 +309,7 @@ document.getElementById('callbackForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
   const text = `Assalamu Alaikum KG Tours & Travels, callback request from ${fd.get('name')} (${fd.get('phone')}) for ${fd.get('pkg')} departing ${fd.get('city')}.`;
-  document.getElementById('cbStatus').textContent = 'Opening WhatsApp with your inquiry details...';
+  document.getElementById('cbStatus').textContent = 'Opening WhatsApp with your details...';
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 
